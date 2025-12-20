@@ -1,0 +1,20 @@
+.App{
+    height: 100vb;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.App.dark{
+background-color:#242424;
+color: white;
+}
+.App.pink{
+background-color:pink;
+color: white;
+}
+.App.gray{
+background-color:gray;
+color: white;
+}

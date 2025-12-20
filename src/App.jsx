@@ -1,15 +1,28 @@
 
 
-import './App.css'
+// import './App.css';
+import './theme.css';
 import { useState } from "react";
 
 function App() {
   const [fieled, setFieled] = useState("front end");
 const [year, setYear] = useState("3");
 const [count, setCount] = useState(0);
+const [color, setColor] = useState("");
+
+
   return (
-    <>
-     
+    <div className={`App ${color}`}>
+    <div className="th">
+     <button className="light" style={{marginRight:26}}
+     onClick={() => setColor("light")}>Light</button>
+     <button className="dark" style={{marginRight:26}}
+     onClick={() => setColor("dark")}>Dark</button>
+     <button className="gray" style={{marginRight:26}}
+     onClick={() => setColor("gray")}>Gray</button>
+     <button className="pink" style={{marginRight:26}}
+     onClick={() => setColor("pink")}>Pink</button>
+     </div>
       <h2>My field is {fieled}</h2>
         <button onClick={() => setFieled("back end")}>change fieled</button>
        <br/><br/>
@@ -19,7 +32,7 @@ const [count, setCount] = useState(0);
         <br/><br/>
          <button onClick={() => setCount(count +1)}>counter is {count}</button>
      
-    </>
+    </div>
   )
 }
 
