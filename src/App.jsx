@@ -13,6 +13,23 @@ const [color, setColor] = useState("");
 
   return (
     <div className={`App ${color}`}>
+      <button style={{marginBottom:60}}
+      onClick={() => setColor(color== ""? "dark" : "")}>Toggle Theme</button>
+  <input type="checkbox" id="toggle_checkbox" onChange={() => {
+    setColor(color== ""? "dark" : "")
+  }}/>
+  <label htmlFor="toggle_checkbox">
+    <div id="star">
+      <div className="star" id="star-1">
+        ★
+      </div>
+      <div className="star" id="star-2">
+        ★
+      </div>
+    </div>
+    <div id="moon" />
+  </label>
+
     <div className="th">
      <button className="light" style={{marginRight:26}}
      onClick={() => setColor("light")}>Light</button>
