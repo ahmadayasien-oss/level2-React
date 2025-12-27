@@ -1,42 +1,32 @@
+import { Link } from "react-router-dom";
 
+import './App.css';
 
-// import './App.css';
 import './theme.css';
-import { useReducer } from 'react';
-const initialScore = {field:"front end", year:3, count:0,
-  theme: "light" }
-const reducer = (state, action) => {
-  switch (action.type) {
-    case "CHANGE_FIELD":
-     
-          return { ...state, field: action.newValue };
-       
-     case "CHANGE_YEAR":
-     
-          return { ...state, year: action.newValue };
-           case "CHANGE_COUNT":
-     
-          return { ...state, count: action.newValue };
-          case "CHANGE_THEME":
-     
-          return { ...state, theme: action.newValue };
-    default:
-      return state;
-  }
-};
+import Page2 from './Page2';
+import {useContext } from "react";
+import DataContext from "./context/DataContext";
+
+
+
+
 
 function App() {
-const [allData, dispatch] = useReducer(reducer,initialScore );
-
+const {feild, changeField} = useContext(DataContext);
   return (
-    <div className={`App  ${allData.theme}`}>
+    <div className={`App `}>
+      
+      <Link to= "/Page2">go to page 2</Link>
+      <br/> <br/>
       <button style={{marginBottom:60}}
       // onClick={() => setColor(color== ""? "dark" : "")}
-      onClick={() => dispatch({ type: "CHANGE_THEME", newValue: allData.theme== "light"? "dark" : "light" })}
+       onClick={() => {
+      // dispatch({ type: "CHANGE_THEME", newValue: allData.theme== "light"? "dark" : "light" });
+      }}
       >
         Toggle Theme</button>
   <input type="checkbox" id="toggle_checkbox" onChange={() => {
-    dispatch({ type: "CHANGE_THEME", newValue: allData.theme== "light"? "dark" : "light"})
+    // dispatch({ type: "CHANGE_THEME", newValue: allData.theme== "light"? "dark" : "light"})
   }} />
   <label htmlFor="toggle_checkbox">
     <div id="star">
@@ -52,30 +42,45 @@ const [allData, dispatch] = useReducer(reducer,initialScore );
 
     <div className="th">
      <button className="light" style={{marginRight:26}}
-    onClick={() => dispatch({ type: "CHANGE_THEME", newValue: 5 })}
+   
      >Light
      </button>
      <button className="dark" style={{marginRight:26}}
-onClick={() => dispatch({ type: "CHANGE_THEME", newValue: "dark" })}  
+onClick={() => {
+// dispatch({ type: "CHANGE_THEME", newValue: "dark" });
+}}  
    >Dark
      </button>
      <button className="gray" style={{marginRight:26}}
-    onClick={() => dispatch({ type: "CHANGE_THEME", newValue: "gray" })}
+    onClick={() => {
+// dispatch({ type: "CHANGE_THEME", newValue: "gray" });
+}}  
      >Gray
      </button>
      <button className="pink" style={{marginRight:26}}
-    onClick={() => dispatch({ type: "CHANGE_THEME", newValue: "pink" })}
+    onClick={() => {
+// dispatch({ type: "CHANGE_THEME", newValue: "pink" });
+}}  
      >Pink
      </button>
      </div>
-      <h2>My field is {allData.field}</h2>
-        <button onClick={() => dispatch({ type: "CHANGE_FIELD", newValue: "back end" })}>change fieled</button>
+      <h2>My field is  {feild}</h2>
+        <button 
+       
+        // onClick={() => dispatch({ type: "CHANGE_FIELD", newValue: "back end" })}
+         onClick={() => {
+          changeField()
+        }
+        }
+        >
+        change fieled
+        </button>
        <br/><br/>
       
-      <h2>My experiance year is {allData.year} </h2>
-        <button onClick={() => dispatch({ type: "CHANGE_YEAR", newValue: 5 })}>change year</button>
+      <h2>My experiance year is  </h2>
+        <button >change year</button>
         <br/><br/>
-         <button onClick={() => dispatch({ type: "CHANGE_COUNT", newValue: allData.count+1})}>counter is {allData.count}</button>
+         <button>counter is </button>
      
     </div>
   )
