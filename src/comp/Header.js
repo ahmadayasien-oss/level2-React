@@ -20,6 +20,18 @@ const Header = () => {
       }>{theme}</button>
     <ul className="flex">
       <li className="main-list">
+        <NavLink className="main-link" to="/Signup">
+          sign up
+        </NavLink>
+        
+      </li>
+      <li className="main-list">
+        <NavLink className="main-link" to="/Signin">
+          sign in
+        </NavLink>
+        
+      </li>
+      <li className="main-list">
         <NavLink className="main-link" to="/html">
           HTML
         </NavLink>
