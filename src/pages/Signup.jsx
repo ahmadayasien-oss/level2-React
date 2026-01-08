@@ -1,9 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Header from '../comp/Header';
 import Footer from '../comp/Footer';
 import { Link } from "react-router";
 import { Helmet } from 'react-helmet-async';
+import {  createUserWithEmailAndPassword } from "firebase/auth";
+import { auth } from '../firebase/config';
+
+
 const Signup = () => {
+  const [ email , setEmail] = useState("");
+const [ password , setPassword] = useState("");
     return (
         <div>
                     <Helmet>
@@ -13,9 +19,29 @@ const Signup = () => {
   <main>
     <form action="">
         <p>create new account <span>🧡</span></p>
-        <input required type="email" />
-        <input required type="password" />
-        <button>Signup</button>
+        
+        <input onChange={(eo) => {
+          setEmail(eo.target.value);
+        }} required placeholder='E-mail' type="email" />
+        <input onChange={(eo) => {
+          setPassword(eo.target.value);
+        }} required placeholder='Password' type="password" />
+        <button onClick={(eo) => {
+          eo.preventDefault();
+          createUserWithEmailAndPassword(auth, email, password)
+  .then((userCredential) => {
+    // Signed up 
+    const user = userCredential.user;
+    // ...
+    console.log("done");
+  })
+  .catch((error) => {
+    const errorCode = error.code;
+    const errorMessage = error.message;
+    // ..
+    console.log(errorMessage);
+  });
+        }}>Signup</button>
         <p className='account'>Already have an acoount <Link to="/Signin">Sign in</Link></p>
     </form>
   </main>
