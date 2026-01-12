@@ -43,10 +43,33 @@ const Signin = () => {
     const errorCode = error.code;
     const errorMessage = error.message;
     console.log(errorMessage)
-    sethasError(errorCode)
-    setfirebaseError(errorCode)
+    sethasError(true)
+    switch (errorCode){
+      case "auth/invalid-email":
+       setfirebaseError("wrong email")
+        break;
+          case "auth/user-not found":
+        setfirebaseError("wrong email")
+        break;
+          case "auth/missing-password":
+        setfirebaseError("Missing Password")
+        break;
+         case "auth/invalid-credential":
+        setfirebaseError("wrong email or Password")
+        break;
+         case "auth/too-many-requests":
+        setfirebaseError("Too many request , please try again later")
+        break;
+        default:
+          setfirebaseError("please check your email and password")
+          break;
+
+    }
+    
   });
-        }}>Signin</button>
+        }}
+        >
+          Signin</button>
         <p className='account'>Do not have account <Link to="/Signup">Sign up</Link></p>
          {hasError && <p>{firebaseError}</p>}
     </form>
