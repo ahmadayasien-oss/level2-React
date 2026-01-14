@@ -11,6 +11,8 @@ const Signup = () => {
    let navigate = useNavigate();
   const [ email , setEmail] = useState("");
 const [ password , setPassword] = useState("");
+const [ hasError , sethasError] = useState(false);
+const [ firebaseError , setfirebaseError] = useState("");
     return (
         <div>
                     <Helmet>
@@ -40,12 +42,33 @@ const [ password , setPassword] = useState("");
   .catch((error) => {
     const errorCode = error.code;
     const errorMessage = error.message;
-    // ..
-    console.log(errorMessage);
+    console.log(errorMessage)
+    sethasError(true)
+    switch (errorCode){
+      case "auth/invalid-email":
+       setfirebaseError("wrong email")
+        break;
+          case "auth/user-not found":
+        setfirebaseError("wrong email")
+        break;
+          case "auth/missing-password":
+        setfirebaseError("Missing Password")
+        break;
+         case "auth/invalid-credential":
+        setfirebaseError("wrong email or Password")
+        break;
+         case "auth/too-many-requests":
+        setfirebaseError("Too many request , please try again later")
+        break;
+        default:
+          setfirebaseError("please check your email and password")
+          break;
+
+    }
   });
         }}>Signup</button>
         <p className='account'>Already have an acoount <Link to="/Signin">Sign in</Link></p>
-       
+        {hasError && <p>{firebaseError}</p>}
     </form>
   </main>
   <Footer/>

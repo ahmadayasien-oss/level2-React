@@ -74,8 +74,10 @@ margin-top: 12px;
   color: black;
 
 }
-.account a{
-  text-decoration: underline;
+.account a , .cls a{
+  /* text-decoration: underline; */
+  border-bottom: 3px solid;
+  /* padding-bottom: 10px; */
   font-size: 600px;
   color: #00c6c6;
   font-size: 18px;
@@ -83,4 +85,7 @@ margin-top: 12px;
 form button:active{
 scale: 0.9;
 border-radius: 0%;
+}
+.light .cls{
+  color: #111;
 }
