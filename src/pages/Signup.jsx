@@ -6,11 +6,15 @@ import { Helmet } from 'react-helmet-async';
 import {  createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from '../firebase/config';
 import { useNavigate } from "react-router";
+import { getAuth, updateProfile } from "firebase/auth";
+
 
 const Signup = () => {
    let navigate = useNavigate();
   const [ email , setEmail] = useState("");
 const [ password , setPassword] = useState("");
+const [ userName , setuserName] = useState("");
+
 const [ hasError , sethasError] = useState(false);
 const [ firebaseError , setfirebaseError] = useState("");
     return (
@@ -26,6 +30,9 @@ const [ firebaseError , setfirebaseError] = useState("");
         <input onChange={(eo) => {
           setEmail(eo.target.value);
         }} required placeholder='E-mail' type="email" />
+         <input onChange={(eo) => {
+          setuserName(eo.target.value);
+        }} required placeholder='User Name' type="text" />
         <input onChange={(eo) => {
           setPassword(eo.target.value);
         }} required placeholder='Password' type="password" />
@@ -36,7 +43,20 @@ const [ firebaseError , setfirebaseError] = useState("");
     // Signed up 
     const user = userCredential.user;
     // ...
-    console.log("done");
+    //console.log("done");
+updateProfile(auth.currentUser, {
+  displayName: "malak"
+}).then(() => {
+  // Profile updated!
+  navigate("/")
+}).catch((error) => {
+  // An error occurred
+console.log("errorrr");
+});
+
+
+
+
     navigate("/")
   })
   .catch((error) => {
