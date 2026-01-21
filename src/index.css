@@ -103,3 +103,6 @@ border: none;
 height: 40px;
 width: 130px;
 }
+.light .load {
+  color: #111;
+}

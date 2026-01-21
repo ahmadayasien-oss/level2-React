@@ -14,11 +14,32 @@ const Profile = () => {
        
   
        useEffect(() => {
-      if(!user){
+      if(!user && !loading){
           navigate("/")
       }
-    },[user]);
-  return (
+    });
+
+     if (loading) {
+    return (
+      <div>
+        <header/>
+        <main className="load">
+          <p>loading .........</p>
+        </main>
+        <footer/>
+      </div>
+    );
+  }
+
+   if (error) {
+    return (
+      <div>
+        <p>Error: {error}</p>
+      </div>
+    );
+  }
+  if (user) {
+     return (
     <div>
        <Helmet>
                     <title>profile page</title>
@@ -36,6 +57,8 @@ const Profile = () => {
       <Footer />
     </div>
   );
+  }
+ 
 };
 
 export default Profile;
