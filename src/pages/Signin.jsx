@@ -13,6 +13,8 @@ const Signin = () => {
   const [ password , setPassword] = useState("");
   const [ hasError , sethasError] = useState(false);
   const [ firebaseError , setfirebaseError] = useState("");
+  const [ userName , setuserName] = useState("");
+  
     return (
         <div> <Helmet>
                     <title>Sign in page</title>
@@ -25,9 +27,13 @@ const Signin = () => {
           setEmail(eo.target.value)
         }}
          required type="email" />
+          <input onChange={(eo) => {
+          setuserName(eo.target.value);
+        }} required placeholder='User Name' type="text" />
         <input onChange={(eo) => {
           setPassword(eo.target.value)
         }}
+        
          required type="password" />
         <button onClick={(eo) => {
           eo.preventDefault();

@@ -7,6 +7,8 @@ import { useEffect } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth } from '../firebase/config';
 import { useNavigate } from "react-router";
+import { Link, NavLink } from "react-router-dom";
+
 
 const Html = () => {
      let navigate = useNavigate();

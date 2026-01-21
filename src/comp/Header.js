@@ -58,42 +58,12 @@ const Header = () => {
         </NavLink>
        
       </li>}
+      
       {user && <li className="main-list">
-        <NavLink className="main-link" to="/css">
-          CSS
+        <NavLink className="main-link" to="/profile">
+          Profile
         </NavLink>
-        <ul className="sub-ul">
-          <li>
-             <NavLink to="/css">Full Courseh</NavLink>
-          </li>
-          <li>
-             <NavLink to="/css">CSS Examplesh</NavLink>
-          </li>
-          <li className="mini-projects">
-           <NavLink to="/css">mini projects&nbsp; + </NavLink>
-            <ul className="sub-sub-ul">
-              <li>
-                 <NavLink to="/css">project 1</NavLink>
-              </li>
-              <li>
-                 <NavLink to="/css">project 2</NavLink>
-              </li>
-              <li>
-                 <NavLink to="/css">project 3</NavLink>
-              </li>
-            </ul>
-          </li>
-        </ul>
-      </li>}
-      {user && <li className="main-list">
-        <NavLink className="main-link" to="/javascript">
-          JavaScript
-        </NavLink>
-        <ul className="sub-ul sub-of-js">
-          <li>
-           <NavLink to="/javascript">coming soon🔥</NavLink>
-          </li>
-        </ul>
+       
       </li>}
       
     </ul>
