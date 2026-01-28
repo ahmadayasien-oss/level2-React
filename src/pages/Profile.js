@@ -22,11 +22,11 @@ const Profile = () => {
      if (loading) {
     return (
       <div>
-        <header/>
+        <Header/>
         <main className="load">
           <p>loading .........</p>
         </main>
-        <footer/>
+        <Footer/>
       </div>
     );
   }
