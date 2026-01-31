@@ -7,6 +7,7 @@ import { Helmet } from 'react-helmet-async';
 import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from '../firebase/config';
 import { useNavigate } from "react-router";
+import "./signin.css"
 const Signin = () => {
   let navigate = useNavigate();
    const [ email , setEmail] = useState("");
@@ -21,6 +22,12 @@ const Signin = () => {
                   </Helmet>
    <Header/>
   <main>
+    <form className='forget-password'>
+      <div className='close'>X</div>
+      <input required placeholder='Email :' type="email" />
+      <button className='delete'>reset email</button>
+      <p className='check-email'>pleace check yiur email to reset</p>
+    </form>
     <form action="">
         {}
         <input onChange={(eo) => {
@@ -35,7 +42,7 @@ const Signin = () => {
         }}
         
          required type="password" />
-        <button onClick={(eo) => {
+        <button className='sig' onClick={(eo) => {
           eo.preventDefault();
           signInWithEmailAndPassword(auth, email, password)
   .then((userCredential) => {

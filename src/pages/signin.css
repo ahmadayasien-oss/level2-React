@@ -1,0 +1,33 @@
+.forget-password{
+    background-color: whitesmoke;
+    width: 400px;
+    height: 300px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50% , -50%);
+}
+.close{
+    color: #111;
+    font-size: 30px;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}
+.close:hover{
+    color: yellow;
+    font-size: 38px;
+    transform: rotate(180deg);
+    transition: 0.3s;
+}
+.check-email{
+    color: #111;
+    font-size: 16px;
+    margin-top: 25px;
+}

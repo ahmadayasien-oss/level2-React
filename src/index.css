@@ -108,11 +108,11 @@ border: none;
 height: 40px;
 width: 130px;
 }
-button:hover{
+button.sig:hover{
 scale: 1.2;
 transition: all 0.15s;
 }
-button:active{
+button.sig:active{
 scale: 0.9;
 }
 .light .load {
