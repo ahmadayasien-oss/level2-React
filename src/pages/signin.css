@@ -12,6 +12,10 @@
     top: 50%;
     left: 50%;
     transform: translate(-50% , -50%);
+    /* display: none; */
+    scale: 0;
+    transform: translateY(-100vh);
+     transition: 1s;
 }
 .close{
     color: #111;
@@ -30,4 +34,21 @@
     color: #111;
     font-size: 16px;
     margin-top: 25px;
+}
+.forget-pass{
+    
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.forget-pass:hover{
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.show-forget-pass{
+    /* display: flex; */
+    scale: 1;
+   transform: translateY(0);
 }
