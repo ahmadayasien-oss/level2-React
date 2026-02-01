@@ -48,9 +48,12 @@ const Html = () => {
                     <title>About page</title>
                   </Helmet>
    <Header/>
-   {user && <main> 
-    welcome :{user.displayName}
-    </main>}
+   <main> 
+     <main >
+              welcome :{user.displayName}<span></span>
+              
+        </main>
+    </main>
     {!user && <main> <p className='cls'>
          please <Link style={{fontSize:"30px"}} to="/signin">sign in</Link> to continue <span>🧡</span>
          </p>

@@ -47,7 +47,7 @@ const Header = () => {
 });
       
        }}>
-        <NavLink className="main-link" >
+        <NavLink className="main-link" to="/signin">
           sign out
         </NavLink>
         
