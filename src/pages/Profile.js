@@ -13,14 +13,22 @@ import {  deleteUser } from "firebase/auth";
 const Profile = () => {
    const [user, loading, error] = useAuthState(auth);
    const navigate = useNavigate();
-       
+      
   
        useEffect(() => {
       if(!user && !loading){
           navigate("/")
       }
     });
-
+ const deleteBTN = () => {
+           deleteUser(user).then(() => {
+  // User deleted.
+  console.log("user deleted");
+}).catch((error) => {
+  // An error ocurred
+  console.log(error.massege);
+});
+       }
      if (loading) {
     return (
       <div>
@@ -54,13 +62,7 @@ const Profile = () => {
         <h6 className="pro">Last Sign-in :<Moment className="pro" fromNow date={user.metadata.lastSignInTime}/></h6>
         <h6 className="pro">Account Created: <Moment className="pro" ago fromNow date={user.metadata.creationTime}/>  </h6>
         <button onClick={() => {
-         deleteUser(user).then(() => {
-  // User deleted.
-  console.log("user deleted");
-}).catch((error) => {
-  // An error ocurred
-  console.log(error.massege);
-});
+      deleteBTN();
          
         }} className="delete">Delete account</button>
         

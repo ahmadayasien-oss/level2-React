@@ -20,57 +20,14 @@ const Signin = () => {
   const [ userName , setuserName] = useState("");
   const [ resetPass , setresetPass] = useState("");
   
-    return (
-        <div> <Helmet>
-                    <title>Sign in page</title>
-                  </Helmet>
-   <Header/>
-  <main>
-    <form className={`forget-password ${showform}`}>
-      <div onClick={() => {
-        setshowform("")
-      }} className='close'>X</div>
-      <input onChange={(eo) => {
-        setresetPass(eo.target.value)
 
-      }} required placeholder='Email :' type="email" />
-      <button onClick={(eo) => {
-        eo.preventDefault()
-        
-        sendPasswordResetEmail(auth, resetPass)
-  .then(() => {
-    // Password reset email sent!
-    setshowSendEmail(true)
-    console.log("reset password");
-  })
-  .catch((error) => {
-    const errorCode = error.code;
-    const errorMessage = error.message;
-    console.log(errorCode);
-  });
-      }} className='delete'>reset password</button>
-      {showSendEmail && <p className='check-email'>pleace check yiur email to reset</p>} 
-    </form>
-    <form action="">
-        {}
-        <input onChange={(eo) => {
-          setEmail(eo.target.value)
-        }}
-         required type="email" />
-          <input onChange={(eo) => {
-          setuserName(eo.target.value);
-        }} required placeholder='User Name' type="text" />
-        <input onChange={(eo) => {
-          setPassword(eo.target.value)
-        }}
-        
-         required type="password" />
-        <button className='sig' onClick={(eo) => {
-          eo.preventDefault();
+  const signInBTN = (eo) => {
+     eo.preventDefault();
           signInWithEmailAndPassword(auth, email, password)
   .then((userCredential) => {
     // Signed in 
     const user = userCredential.user;
+    console.log(user);
     // ...
     console.log("doneeeeeeeeee")
     navigate("/")
@@ -103,6 +60,58 @@ const Signin = () => {
     }
     
   });
+  }
+  const resetpasssword = (eo) => {
+    eo.preventDefault()
+        
+        sendPasswordResetEmail(auth, resetPass)
+  .then(() => {
+    // Password reset email sent!
+    setshowSendEmail(true)
+    console.log("reset password");
+  })
+  .catch((error) => {
+    const errorCode = error.code;
+    // const errorMessage = error.message;
+    console.log(errorCode);
+  });
+  }
+    return (
+        <div> <Helmet>
+                    <title>Sign in page</title>
+                  </Helmet>
+   <Header/>
+  <main>
+    <form className={`forget-password ${showform}`}>
+      <div onClick={() => {
+        setshowform("")
+      }} className='close'>X</div>
+      <input onChange={(eo) => {
+        setresetPass(eo.target.value)
+
+      }} required placeholder='Email :' type="email" />
+      <button onClick={(eo) => {
+        resetpasssword(eo);
+
+      }} className='delete'>reset password</button>
+      {showSendEmail && <p className='check-email'>pleace check yiur email to reset</p>} 
+    </form>
+    <form action="">
+        {}
+        <input onChange={(eo) => {
+          setEmail(eo.target.value)
+        }}
+         required type="email" />
+          <input onChange={(eo) => {
+          setuserName(eo.target.value);
+        }} required placeholder='User Name' type="text" />
+        <input onChange={(eo) => {
+          setPassword(eo.target.value)
+        }}
+        
+         required type="password" />
+        <button className='sig' onClick={(eo) => {
+         signInBTN(eo);
         }}
         >
           Signin</button>

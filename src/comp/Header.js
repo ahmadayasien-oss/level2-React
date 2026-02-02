@@ -5,10 +5,10 @@ import {useContext } from "react";
 import DataContext from "../context/DataContext";
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth } from '../firebase/config';
-import { getAuth, signOut } from "firebase/auth";
+import {  signOut } from "firebase/auth";
 
 const Header = () => {
-  const [user, loading, error] = useAuthState(auth);
+  const [user] = useAuthState(auth);
   const {theme, changeTheme} = useContext(DataContext);
 
   return (
