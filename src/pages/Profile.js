@@ -1,7 +1,7 @@
 import React from "react";
 import Header from "../comp/Header";
 import Footer from "../comp/Footer";
-import Maincontent from "../comp/Maincontent";
+
 import { Helmet } from 'react-helmet-async';
 import { useEffect } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';

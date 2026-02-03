@@ -1,7 +1,7 @@
 import React from "react";
 import Header from "../comp/Header";
 import Footer from "../comp/Footer";
-import Maincontent from "../comp/Maincontent";
+
 import { useAuthState } from "react-firebase-hooks/auth";
 import { auth } from "../firebase/config";
 import { Link } from "react-router-dom";
@@ -44,8 +44,8 @@ const Home = () => {
           </Helmet>
           <Header />
           <main>
-            welcome :{user.displayName}
-            <span></span>
+         <p>  welcome :{user.displayName}  <span>🧡</span></p> 
+           
           </main>
           <Footer />
         </div>
@@ -60,8 +60,8 @@ const Home = () => {
           </Helmet>
           <Header />
           <main>
-            welcome :{user.displayName}
-            <span>🧡</span>
+        <p>   welcome :{user.displayName}  <span>🧡</span></p> 
+           
             <p className="pro">please verify your email to continue</p>
             <button
               onClick={() => {
@@ -81,7 +81,7 @@ const Home = () => {
     return (
       <div>
         <Header />
-        {user && <Maincontent NamePage="HOME" designer="ahmad" />}
+        
         <main>
           <p className="cls">
             please{" "}

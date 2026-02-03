@@ -103,14 +103,9 @@ const Signup = () => {
   if (user) {
     if (!user.emailVerified) {
       return (
-        <div>
-          <Header />
-          <main className="load">
-            <p className="veu">we send you an email to verify your account</p>
-            <button className="delete">send again</button>
-          </main>
-          <Footer />
-        </div>
+       
+            navigate("/")
+          
       );
     }
   }
